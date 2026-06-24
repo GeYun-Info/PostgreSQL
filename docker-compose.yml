@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: postgres_server
+    restart: always
+    env_file:
+      - .env
+    environment:
+      - PGPORT=${POSTGRES_INTERNAL_PORT}
+    ports:
+      - "${POSTGRES_EXTERNAL_PORT}:${POSTGRES_INTERNAL_PORT}"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+      - ./postgres_config:/etc/postgresql
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    networks:
+      - shared-net
+
+networks:
+  shared-net:
+    external: true
